@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173b32">
+  <title>PNHS DRRM Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-alert"><div class="container alert-inner"><span class="alert-dot"></span><strong>WEATHER ADVISORY</strong><span>Monitored through PAGASA</span><button class="alert-close" aria-label="Close advisory">×</button></div></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="PNHS DRRM Hub home"><img class="brand-logo" src="assets/logo.jpeg" alt="Pagbilao National High School logo"><span><strong>Pagbilao National High School</strong><small>DRRM Hub</small></span></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#learn">Learn</a><a href="#knowledge">Knowledge</a><a href="#prepare">Go Bag</a><a href="#contacts">Hotlines</a></nav>
+      <a class="nav-action" href="#prepare"><span>⚑</span> Preparedness Kit</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Pagbilao National High School</div>
+          <h1>Know the risk.<br><em>Be ready.</em></h1>
+          <p>Your guide to staying safe before, during, and after disasters in Pagbilao, Quezon.</p>
+          <div class="hero-actions"><a class="button primary" href="#learn">Explore safety guides <span>→</span></a><button class="button secondary" id="kitButton">Check my kit</button></div>
+          <div class="hero-note"><span>✓</span> Practical, local, and made for students</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="coverflow-section" id="carousel" aria-label="Disaster awareness carousel">
+      <div class="container">
+        <div class="coverflow-heading"><div><span class="section-label light">DISASTER READINESS</span><h2>Know the hazards</h2></div><p>Select a disaster to review its risks and safety actions.</p></div>
+        <div class="coverflow" aria-roledescription="carousel" aria-label="Disaster image carousel">
+          <button class="coverflow-arrow prev" type="button" aria-label="Previous disaster">‹</button>
+          <div class="coverflow-stage">
+            <button class="coverflow-card" type="button" data-index="0" aria-label="Show Earthquake information"><img src="images/earthquake.jpeg" alt="Earthquake damage"><span class="coverflow-card-label"><small>01</small>Earthquake</span></button>
+            <button class="coverflow-card" type="button" data-index="1" aria-label="Show Flood and Typhoon information"><img src="images/flood.jpeg" alt="Flood and typhoon disaster"><span class="coverflow-card-label"><small>02</small>Flood &amp; Typhoon</span></button>
+            <button class="coverflow-card" type="button" data-index="2" aria-label="Show Fire information"><img src="images/fire.jpeg" alt="Fire disaster"><span class="coverflow-card-label"><small>03</small>Fire</span></button>
+            <button class="coverflow-card" type="button" data-index="3" aria-label="Show Volcanic Eruption information"><img src="images/volcanic-eruption.jpeg" alt="Volcanic eruption"><span class="coverflow-card-label"><small>04</small>Volcanic Eruption</span></button>
+            <button class="coverflow-card" type="button" data-index="4" aria-label="Show Landslide information"><img src="images/landslide.jpeg" alt="Landslide damage"><span class="coverflow-card-label"><small>05</small>Landslide</span></button>
+          </div>
+          <button class="coverflow-arrow next" type="button" aria-label="Next disaster">›</button>
+        </div>
+        <div class="coverflow-dots" role="tablist" aria-label="Choose a disaster"></div>
+
+        <article class="disaster-info" aria-live="polite">
+          <div class="disaster-info-main"><span class="disaster-kicker">DISASTER GUIDE</span><h3 id="disasterTitle">Earthquake</h3><p id="disasterDefinition"></p></div>
+          <div class="disaster-info-grid"><div><span>Hazards &amp; risks</span><p id="disasterRisks"></p></div><div><span>Safety precautions</span><p id="disasterPrecautions"></p></div></div>
+          <div class="before-during-after"><div><small>BEFORE</small><p id="disasterBefore"></p></div><div><small>DURING</small><p id="disasterDuring"></p></div><div><small>AFTER</small><p id="disasterAfter"></p></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="risk-strip" aria-label="Common disaster risks">
+      <div class="container"><p>KNOW YOUR LOCAL RISKS</p><div class="risk-list">
+        <article><span class="risk-icon coral">≈</span><div><strong>Typhoons &amp; Floods</strong><small>Strong winds &amp; flooding</small></div></article>
+        <article><span class="risk-icon green">◇</span><div><strong>Landslides</strong><small>Hilly surroundings</small></div></article>
+        <article><span class="risk-icon yellow">⌁</span><div><strong>Earthquakes</strong><small>Ground movement</small></div></article>
+        <article><span class="risk-icon coral">♨</span><div><strong>Fire &amp; Ash</strong><small>Heat &amp; eruption hazards</small></div></article>
+      </div></div>
+    </section>
+
+    <section class="learn-section" id="learn"><div class="container"><div class="section-heading"><div><span class="section-label">LEARN &amp; ACT</span><h2>Disaster safety guides</h2></div><p>Clear steps can make the difference. Learn what to do at each stage.</p></div>
+      <div class="guide-grid">
+        <article class="guide-card"><div class="card-visual weather"><span>STORM</span></div><div class="card-body"><small>01 / BEFORE</small><h3>Typhoon &amp; Flood</h3><p>Prepare supplies, protect documents, and know your evacuation route.</p><button class="text-button" data-guide="typhoon">View safety steps <span>→</span></button></div></article>
+        <article class="guide-card"><div class="card-visual quake"><span>GROUND</span></div><div class="card-body"><small>02 / DURING</small><h3>Earthquake</h3><p>Drop, cover, and hold on. Stay away from windows and falling objects.</p><button class="text-button" data-guide="earthquake">View safety steps <span>→</span></button></div></article>
+        <article class="guide-card"><div class="card-visual landslide"><span>SLOPE</span></div><div class="card-body"><small>03 / WARNING SIGNS</small><h3>Landslide Safety</h3><p>Watch for cracks, leaning poles, mud flow, and rumbling sounds.</p><button class="text-button" data-guide="landslide">View safety steps <span>→</span></button></div></article>
+        <article class="guide-card"><div class="card-visual fire"><span>HEAT</span></div><div class="card-body"><small>04 / EVERYDAY</small><h3>Fire Safety</h3><p>Know exits, raise the alarm, and never return to a burning building.</p><button class="text-button" data-guide="fire">View safety steps <span>→</span></button></div></article>
+        <article class="guide-card"><div class="card-visual volcano"><span>VOLCANO</span></div><div class="card-body"><small>05 / ASH &amp; ERUPTION</small><h3>Volcanic Eruption</h3><p>Follow PHIVOLCS alerts and protect yourself from ashfall.</p><button class="text-button" data-guide="volcano">View safety steps <span>→</span></button></div></article>
+      </div></div></section>
+
+    <section class="prepare-section" id="prepare"><div class="container prepare-grid"><div class="prepare-copy"><span class="section-label light">READY CHECKLIST</span><h2>Emergency Go Bag</h2><p>Keep essential supplies near an exit and accessible to every household member.</p><div class="progress-wrap"><div class="progress-label"><span>Your readiness</span><strong id="progressText">0%</strong></div><div class="progress"><span id="progressBar"></span></div></div></div>
+      <div class="kit-card">
+        <div class="kit-category"><h3><span>01</span> Food &amp; water</h3><label><input type="checkbox"><span>Drinking water</span></label><label><input type="checkbox"><span>Ready-to-eat food</span></label></div>
+        <div class="kit-category"><h3><span>02</span> Health &amp; safety</h3><label><input type="checkbox"><span>First-aid kit</span></label><label><input type="checkbox"><span>Prescription medicine</span></label></div>
+        <div class="kit-category"><h3><span>03</span> Clothing &amp; hygiene</h3><label><input type="checkbox"><span>Spare clothes &amp; raincoat</span></label><label><input type="checkbox"><span>Soap &amp; hygiene items</span></label></div>
+        <div class="kit-category"><h3><span>04</span> Documents &amp; equipment</h3><label><input type="checkbox"><span>IDs &amp; documents</span></label><label><input type="checkbox"><span>Flashlight &amp; radio</span></label></div>
+      </div></div></section>
+
+    <section class="knowledge-section" id="knowledge"><div class="container"><div class="section-heading"><div><span class="section-label">GENERAL KNOWLEDGE</span><h2>What is a disaster?</h2></div><p>A disaster disrupts a community and exceeds available resources. Disaster risk comes from hazards, exposure, and vulnerability.</p></div>
+      <div class="knowledge-grid"><article><span class="knowledge-tag natural">NATURAL</span><h3>Natural hazards</h3><p>Earthquakes, typhoons, floods, landslides, volcanic eruptions, and tsunamis arise mainly from natural processes.</p></article><article><span class="knowledge-tag human">HUMAN-INDUCED</span><h3>Human-caused hazards</h3><p>Fire, hazardous spills, power failures, and transport accidents may be caused or worsened by unsafe actions or systems.</p></article><article><span class="knowledge-tag combined">COMPOUND</span><h3>Hazards can combine</h3><p>A typhoon can trigger flooding and landslides, while damaged utilities can increase fire and health risks.</p></article></div>
+    </div></section>
+
+    <section class="contact-section" id="contacts"><div class="container"><div class="section-heading"><div><span class="section-label">QUICK HELP</span><h2>Emergency contacts &amp; official resources</h2></div><p>Use verified government information. Local school contact details should be confirmed before publication.</p></div>
+      <div class="hotline-grid"><a class="hotline-card" href="tel:911"><span>911</span><div><strong>National Emergency Hotline</strong><small>Police • Fire • Medical</small></div></a><a class="hotline-card" href="https://www.ndrrmc.gov.ph" target="_blank" rel="noopener"><span>◎</span><div><strong>NDRRMC</strong><small>Disaster coordination updates</small></div></a><a class="hotline-card" href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noopener"><span>≈</span><div><strong>PAGASA</strong><small>Weather and typhoon warnings</small></div></a><a class="hotline-card" href="https://www.phivolcs.dost.gov.ph" target="_blank" rel="noopener"><span>▲</span><div><strong>PHIVOLCS</strong><small>Earthquake and volcano alerts</small></div></a></div>
+    </div></section>
+  </main>
+
+  <footer><div class="container footer-inner"><div class="brand footer-brand"><img class="brand-logo" src="assets/logo.jpeg" alt=""><span><strong>Pagbilao National High School</strong><small>DRRM Hub</small></span></div><p>Prepared for the learners of Pagbilao National High School.</p><a href="#home">Back to top ↑</a></div></footer>
+
+  <dialog id="guideDialog"><button class="dialog-close" aria-label="Close dialog">×</button><span class="section-label">SAFETY GUIDE</span><h2 id="dialogTitle"></h2><ol id="dialogSteps"></ol></dialog>
+  <script src="script.js"></script>
+</body>
+</html>

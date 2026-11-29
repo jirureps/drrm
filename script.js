@@ -1,0 +1,35 @@
+const menuToggle=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.main-nav');
+menuToggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',open)});
+
+document.querySelector('.alert-close')?.addEventListener('click',()=>document.querySelector('.top-alert').remove());
+
+const cards=[...document.querySelectorAll('.coverflow-card')];
+const dots=document.querySelector('.coverflow-dots');
+const section=document.querySelector('.coverflow-section');
+const data=[
+{name:'Earthquake',definition:'A sudden shaking of the ground caused by movement along faults in the Earth’s crust.',risks:'Collapsing structures, falling objects, broken glass, fires, aftershocks, and blocked routes.',precautions:'Secure heavy furniture and practice Drop, Cover, and Hold On.',before:'Secure furniture and heavy objects. Identify safe cover locations and prepare a Go Bag.',during:'Drop, cover under sturdy furniture, and hold on. Stay away from windows and heavy objects.',after:'Expect aftershocks. Check for injuries and hazards, use stairs, and follow official instructions.'},
+{name:'Flood & Typhoon',definition:'Flooding can occur from heavy rain and storm surge, while typhoons bring strong winds and widespread hazards.',risks:'Fast-moving water, drowning, flying debris, fallen power lines, storm surge, and landslides.',precautions:'Monitor alerts, know evacuation routes, secure loose objects, and follow evacuation orders.',before:'Secure loose items, protect documents, prepare supplies, and identify higher ground or a safe shelter.',during:'Stay indoors during strong winds. Move to higher ground during flooding and never cross floodwater.',after:'Return only when authorities allow it. Avoid downed wires, contaminated water, debris, and unstable slopes.'},
+{name:'Fire',definition:'Fire rapidly produces heat, smoke, flames, and toxic gases that can injure people and damage buildings.',risks:'Burns, smoke inhalation, explosions, structural collapse, and blocked escape routes.',precautions:'Know exits and alarms, keep routes clear, and practice a fire evacuation plan.',before:'Check electrical systems, store flammable materials safely, and identify exits and meeting places.',during:'Raise the alarm, stay low under smoke, use stairs, and leave immediately.',after:'Go to the assembly point and let firefighters inspect the building before anyone returns.'},
+{name:'Volcanic Eruption',definition:'A volcanic eruption releases ash, gases, rock, lava, and mudflows that can affect nearby and distant communities.',risks:'Ash inhalation, falling ash, hot gases or lava, contaminated water, poor visibility, and lahars.',precautions:'Know PHIVOLCS alert levels and evacuation routes. Keep masks, goggles, and emergency supplies ready.',before:'Prepare sealed food and water, protect documents, and plan an evacuation route.',during:'Follow evacuation orders. Stay indoors from ash if directed and avoid danger zones.',after:'Wait for an official all-clear. Limit ash exposure and avoid contaminated water.'},
+{name:'Landslide',definition:'A landslide is the downward movement of rock, soil, or debris, often triggered by heavy rain or earthquakes.',risks:'Buried people, damaged homes and roads, falling debris, blocked waterways, and secondary slides.',precautions:'Avoid unstable slopes and learn to recognize warning signs.',before:'Watch for cracks, leaning poles or trees, stream changes, and unusual rumbling. Prepare to evacuate.',during:'Move toward higher, open ground away from the slope and protect your head from debris.',after:'Stay away from affected slopes until authorities inspect the area. Report trapped people to responders.'}
+];
+let active=0;let timer;
+
+function offset(index){let value=index-active;if(value>cards.length/2)value-=cards.length;if(value<-cards.length/2)value+=cards.length;return value}
+function show(index){active=(index+cards.length)%cards.length;cards.forEach((card,i)=>{const pos=offset(i);card.dataset.position=pos;card.setAttribute('aria-current',pos===0?'true':'false')});const item=data[active];document.querySelector('#disasterTitle').textContent=item.name;document.querySelector('#disasterDefinition').textContent=item.definition;document.querySelector('#disasterRisks').textContent=item.risks;document.querySelector('#disasterPrecautions').textContent=item.precautions;document.querySelector('#disasterBefore').textContent=item.before;document.querySelector('#disasterDuring').textContent=item.during;document.querySelector('#disasterAfter').textContent=item.after;document.querySelectorAll('.coverflow-dot').forEach((dot,i)=>dot.classList.toggle('active',i===active));}
+
+cards.forEach(card=>card.addEventListener('click',()=>{show(Number(card.dataset.index));resetTimer()}));
+
+data.forEach((item,i)=>{const dot=document.createElement('button');dot.type='button';dot.className='coverflow-dot';dot.setAttribute('aria-label',`Show ${item.name}`);dot.addEventListener('click',()=>{show(i);resetTimer()});dots.appendChild(dot)});
+document.querySelector('.coverflow-arrow.prev').addEventListener('click',()=>{show(active-1);resetTimer()});
+document.querySelector('.coverflow-arrow.next').addEventListener('click',()=>{show(active+1);resetTimer()});
+
+function resetTimer(){clearInterval(timer);timer=setInterval(()=>show(active+1),5000)}
+let startX=0;document.querySelector('.coverflow').addEventListener('touchstart',event=>startX=event.changedTouches[0].clientX,{passive:true});document.querySelector('.coverflow').addEventListener('touchend',event=>{const distance=event.changedTouches[0].clientX-startX;if(Math.abs(distance)>45){show(active+(distance<0?1:-1));resetTimer()}},{passive:true});
+show(0);resetTimer();
+
+const kitButton=document.querySelector('#kitButton');kitButton?.addEventListener('click',()=>document.querySelector('#prepare').scrollIntoView({behavior:'smooth'}));
+const boxes=[...document.querySelectorAll('.kit-category input')];const bar=document.querySelector('#progressBar');const text=document.querySelector('#progressText');boxes.forEach(box=>box.addEventListener('change',()=>{const percent=Math.round(boxes.filter(item=>item.checked).length/boxes.length*100);bar.style.width=percent+'%';text.textContent=percent+'%'}));
+
+const guides={typhoon:'Typhoon & Flood Safety',earthquake:'Earthquake Safety',landslide:'Landslide Safety',fire:'Fire Safety',volcano:'Volcanic Eruption Safety'};document.querySelectorAll('[data-guide]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#dialogTitle').textContent=guides[button.dataset.guide];document.querySelector('#dialogSteps').innerHTML='<li>Prepare supplies and identify safe routes.</li><li>Follow official alerts and evacuation instructions.</li><li>Stay away from damaged areas and hazards after the event.</li>';document.querySelector('#guideDialog').showModal()}));document.querySelector('.dialog-close')?.addEventListener('click',()=>document.querySelector('#guideDialog').close());
